@@ -1,5 +1,5 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import App from "./App";
 
 function incomeFields() {
@@ -17,6 +17,22 @@ function taxDue(): string {
   }
   return amount.textContent;
 }
+
+describe("print the computation", () => {
+  afterEach(() => {
+    cleanup();
+  });
+
+  it("opens the print dialog from Print", () => {
+    const print = vi.spyOn(window, "print").mockImplementation(() => undefined);
+    render(<App />);
+
+    fireEvent.click(screen.getByRole("button", { name: "Print" }));
+
+    expect(print).toHaveBeenCalledOnce();
+    print.mockRestore();
+  });
+});
 
 describe("calculate the pounds the person submitted", () => {
   afterEach(() => {

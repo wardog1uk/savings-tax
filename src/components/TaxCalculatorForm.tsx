@@ -41,7 +41,7 @@ export function TaxCalculatorForm({
         hint="Salary, pension, and anything that is not savings interest."
         onChange={handleInputChange}
       />
-      <div className="flex items-baseline justify-between gap-4 pt-2">
+      <div className="no-print flex items-baseline justify-between gap-4 pt-2">
         <button
           type="submit"
           className="border-b-2 border-stone-900 pb-0.5 text-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
@@ -94,8 +94,11 @@ function StatementField({
           name={name}
           value={value}
           onChange={onChange}
-          className="w-full bg-transparent py-2 text-right text-2xl outline-none"
+          className="screen-only w-full bg-transparent py-2 text-right text-2xl outline-none"
         />
+        <span className="print-only min-w-0 flex-1 py-2 text-right text-2xl tabular-nums">
+          {value === "" ? "—" : value}
+        </span>
       </div>
       {error ? (
         <p className="mt-2 text-sm text-red-700">{error}</p>

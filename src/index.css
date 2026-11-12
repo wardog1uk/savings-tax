@@ -5,3 +5,70 @@
 .statement-page {
   font-family: Georgia, "Iowan Old Style", Palatino, "Palatino Linotype", serif;
 }
+
+.print-only {
+  display: none;
+}
+
+@page {
+  size: A4;
+  margin: 14mm;
+}
+
+@media print {
+  .statement-page {
+    min-height: 0 !important;
+    background: #fff !important;
+    color: #1c1917 !important;
+  }
+
+  .statement-frame,
+  .statement-sheet {
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+    box-shadow: none !important;
+  }
+
+  .statement-sheet form {
+    margin-top: 1.5rem !important;
+  }
+
+  .statement-sheet form > * + * {
+    margin-top: 1rem !important;
+  }
+
+  .statement-sheet > section,
+  .statement-sheet > p,
+  .statement-sheet h2 {
+    margin-top: 1.5rem !important;
+  }
+
+  .statement-page .text-stone-300,
+  .statement-page .text-stone-400 {
+    color: #44403c !important;
+  }
+
+  .statement-page .text-stone-500,
+  .statement-page .text-stone-600 {
+    color: #292524 !important;
+  }
+
+  .statement-total,
+  .statement-line,
+  .statement-sheet header,
+  .statement-sheet form,
+  .statement-page footer {
+    break-inside: avoid;
+  }
+
+  .no-print,
+  .screen-only {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+}

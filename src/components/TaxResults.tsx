@@ -25,7 +25,7 @@ export function TaxResults({
 
   return (
     <section className="mt-8 sm:mt-14">
-      <div className="flex flex-col gap-3 border-t-2 border-stone-900 pt-6 sm:flex-row sm:items-end sm:justify-between sm:gap-6">
+      <div className="statement-total flex flex-col gap-3 border-t-2 border-stone-900 pt-6 sm:flex-row sm:items-end sm:justify-between sm:gap-6">
         <span className="text-sm uppercase tracking-[0.16em]">
           Tax Due on Savings
         </span>
@@ -80,7 +80,7 @@ function Line({
   note?: string;
 }) {
   return (
-    <div className="border-b border-stone-300 py-3">
+    <div className="statement-line border-b border-stone-300 py-3">
       <div className="flex items-baseline justify-between gap-6">
         <span>{label}</span>
         <span className="tabular-nums">{value}</span>

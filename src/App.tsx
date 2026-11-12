@@ -85,8 +85,8 @@ export default function App() {
 
   return (
     <div className="statement-page min-h-screen bg-stone-900 text-stone-100">
-      <div className="mx-auto max-w-2xl px-4 py-6 sm:py-16">
-        <article className="bg-[#f6f1e7] px-6 py-8 text-stone-900 shadow-2xl sm:px-12 sm:py-14">
+      <div className="statement-frame mx-auto max-w-2xl px-4 py-6 sm:py-16">
+        <article className="statement-sheet bg-[#f6f1e7] px-6 py-8 text-stone-900 shadow-2xl sm:px-12 sm:py-14">
           <Header />
           <TaxCalculatorForm
             formData={formData}

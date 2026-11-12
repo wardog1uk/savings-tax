@@ -1,6 +1,6 @@
 export default function EmptyResults() {
   return (
-    <section className="mt-8 border-t-2 border-stone-900 pt-6 sm:mt-14 sm:pt-8">
+    <section className="statement-total mt-8 border-t-2 border-stone-900 pt-6 sm:mt-14 sm:pt-8">
       <p className="text-sm uppercase tracking-[0.2em] text-stone-500">
         Tax due on savings
       </p>

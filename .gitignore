@@ -22,3 +22,10 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+docs
+.agents
+.grok
+.scratch
+AGENTS.md
+skills-lock.json
