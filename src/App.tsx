@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import { PoundSterling } from "lucide-react";
 import { TaxCalculatorForm } from "./components/TaxCalculatorForm";
 import { TaxResults } from "./components/TaxResults";
 import { calculateTax } from "./utils/taxCalculator";
@@ -25,6 +24,7 @@ export default function App() {
     {}
   );
   const [results, setResults] = useState<TaxCalculation | null>(null);
+  const [calculated, setCalculated] = useState<FormData | null>(null);
 
   const validateForm = (data: FormData): boolean => {
     const newErrors: Partial<Record<keyof FormData, string>> = {};
@@ -60,6 +60,7 @@ export default function App() {
       savingsInterest: String(wholePounds.savingsInterest),
       otherIncome: String(wholePounds.otherIncome),
     });
+    setCalculated(wholePounds);
     setResults(
       calculateTax(wholePounds.savingsInterest, wholePounds.otherIncome),
     );
@@ -79,38 +80,34 @@ export default function App() {
     setFormData({ savingsInterest: "", otherIncome: "" });
     setErrors({});
     setResults(null);
+    setCalculated(null);
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-blue-50 to-white flex flex-col">
-      <div className="max-w-7xl mx-auto px-4 py-12 flex-grow">
-        <Header />
-
-        <div className="grid gap-8 lg:grid-cols-[1fr,400px] xl:grid-cols-[1fr,450px] items-start">
-          <div className="tab-page">
-            <div className="flex items-center gap-3 mb-6">
-              <PoundSterling size={24} className="text-blue-600" />
-              <h2 className="text-xl font-semibold text-gray-800">
-                Enter Your Income
-              </h2>
-            </div>
-            <TaxCalculatorForm
-              formData={formData}
-              onSubmit={handleSubmit}
-              onChange={handleChange}
-              onReset={handleReset}
-              errors={errors}
+    <div className="statement-page min-h-screen bg-stone-900 text-stone-100">
+      <div className="mx-auto max-w-2xl px-4 py-6 sm:py-16">
+        <article className="bg-[#f6f1e7] px-6 py-8 text-stone-900 shadow-2xl sm:px-12 sm:py-14">
+          <Header />
+          <TaxCalculatorForm
+            formData={formData}
+            onSubmit={handleSubmit}
+            onChange={handleChange}
+            onReset={handleReset}
+            errors={errors}
+          />
+          {results && calculated ? (
+            <TaxResults
+              results={results}
+              savingsInterest={calculated.savingsInterest}
+              otherIncome={calculated.otherIncome}
             />
-          </div>
-
-          <div className="h-full">
-            {results ? <TaxResults results={results} /> : <EmptyResults />}
-          </div>
-        </div>
-
-        <Disclaimer />
+          ) : (
+            <EmptyResults />
+          )}
+          <Disclaimer />
+        </article>
+        <Footer />
       </div>
-      <Footer />
     </div>
   );
 }

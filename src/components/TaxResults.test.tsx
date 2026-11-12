@@ -75,8 +75,7 @@ describe("tax band from the calculation", () => {
 });
 
 function amountOnRow(label: string): string {
-  const row = screen.getByText(label).closest(".result");
-  const amount = row?.querySelector(".font-medium")?.textContent;
+  const amount = screen.getByText(label).nextElementSibling?.textContent;
   if (!amount) {
     throw new Error(`${label} amount missing`);
   }

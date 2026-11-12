@@ -1,18 +1,13 @@
-import { ClipboardList } from "lucide-react";
-
 export default function EmptyResults() {
   return (
-    <div className="tab-page min-h-[400px] flex flex-col items-center justify-center text-center space-y-4">
-      <div className="w-16 h-16 rounded-full bg-blue-50 flex items-center justify-center mb-2">
-        <ClipboardList size={36} className="text-blue-400" />
-      </div>
-      <h3 className="text-xl font-semibold text-gray-800">
-        Your Tax Calculation Results
-      </h3>
-      <p className="text-gray-500 max-w-sm">
-        Enter your income details and click "Calculate" to see your tax
-        breakdown here
+    <section className="mt-8 border-t-2 border-stone-900 pt-6 sm:mt-14 sm:pt-8">
+      <p className="text-sm uppercase tracking-[0.2em] text-stone-500">
+        Tax due on savings
       </p>
-    </div>
+      <p className="mt-4 text-6xl leading-none text-stone-300">—</p>
+      <p className="mt-6 max-w-sm text-sm text-stone-500">
+        The workings appear here after you calculate.
+      </p>
+    </section>
   );
 }

@@ -1,20 +1,14 @@
-import { Calculator } from "lucide-react";
-
 export default function Header() {
   return (
-    <div className="text-center mb-12">
-      <div className="inline-flex items-center justify-center p-3 bg-blue-100 rounded-full mb-6">
-        <Calculator size={40} className="text-blue-600" />
-      </div>
-      <h1 className="text-4xl font-bold text-gray-900 mb-4">
-        UK Savings Tax Calculator
-      </h1>
-      <p className="text-gray-600 text-lg max-w-2xl mx-auto leading-relaxed">
-        Calculate your savings tax liability based on current UK tax rules.
-        <br />
-        Enter your income details below to get a breakdown of your tax
-        obligations.
+    <header>
+      <p className="text-xs uppercase tracking-[0.28em] text-stone-500">
+        United Kingdom · 2026/27
       </p>
-    </div>
+      <h1 className="mt-3 text-4xl leading-tight">Savings tax computation</h1>
+      <p className="mt-3 max-w-md text-sm leading-relaxed text-stone-600">
+        Interest, the allowances that cover it, and the tax due on what is
+        left.
+      </p>
+    </header>
   );
 }
